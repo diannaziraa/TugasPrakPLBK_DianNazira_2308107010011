@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import SearchBar from "../components/SearchBar";
 
 export default function Home(){
 
@@ -19,7 +20,7 @@ export default function Home(){
       });
   }, []);
 
-  // 🔍 FILTER SEARCH
+  // 🔍 FILTER PRODUK
   const filteredProducts = products.filter(product =>
     product.title.toLowerCase().includes(search.toLowerCase())
   );
@@ -32,29 +33,21 @@ export default function Home(){
 
     <div className="container">
 
-      {/* HERO */}
+      {/* HERO SECTION */}
       <div className="hero">
         <h1>Temukan Produk Favoritmu 🛍</h1>
         <p>Harga terbaik, kualitas terjamin, belanja jadi lebih mudah!</p>
       </div>
 
-      {/* SEARCH 🔥 */}
-      <div className="search-container">
-        <input
-          type="text"
-          placeholder="Cari produk..."
-          className="search-input"
-          value={search}
-          onChange={(e)=>setSearch(e.target.value)}
-        />
-      </div>
+      {/* SEARCH BAR (WAJIB SESUAI TUGAS) */}
+      <SearchBar search={search} setSearch={setSearch} />
 
       {/* TITLE */}
       <h2 className="page-title">
         Daftar Produk
       </h2>
 
-      {/* GRID */}
+      {/* PRODUCT GRID */}
       <div className="product-grid">
 
         {filteredProducts.map((product)=>(

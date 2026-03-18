@@ -271,13 +271,22 @@ nav a:hover::after{
 }
 
 .cart-item {
-  display:flex;
-  align-items:center;
-  background:white;
-  padding:15px;
-  border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
-  gap:15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+  transition: 0.2s;
+}
+
+.cart-item:hover {
+  transform: translateY(-3px);
 }
 
 .cart-img {
